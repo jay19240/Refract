@@ -1,0 +1,676 @@
+min_ver: '3.0.0'
+proxy_hosts:
+  - {phish_sub: 'series', orig_sub: 'www', domain: 'flemmix.biz', session: true, is_landing: true, auto_filter: true }
+sub_filters:
+  - {triggers_on: 'www.flemmix.biz', orig_sub: 'www', domain: 'flemmix.biz', search: "libs.js", replace: "", mimes: ['text/html']}
+  - {triggers_on: 'www.flemmix.biz', orig_sub: 'www', domain: 'flemmix.biz', search: "flemmix - ", replace: "Viewcity -", mimes: ['text/html']}
+  - {triggers_on: 'www.flemmix.biz', orig_sub: 'www', domain: 'flemmix.biz', search: "Flemmix", replace: "Viewcity", mimes: ['text/html']}
+  - {triggers_on: 'www.flemmix.biz', orig_sub: 'www', domain: 'flemmix.biz', search: "flemmix.biz", replace: "series.hostinger.bz", mimes: ['text/html']}
+  - {triggers_on: 'www.flemmix.biz', orig_sub: 'www', domain: 'flemmix.biz', search: "/templates/flemmixnew/images/favicon.png", replace: "https://www.viewcity.watch/favicon.ico", mimes: ['text/html']}
+  - {triggers_on: 'www.flemmix.biz', orig_sub: 'www', domain: 'flemmix.biz', search: '<body', replace: '<body style="display: none"', mimes: ['text/html']}
+js_inject:
+  - trigger_domains: ["www.flemmix.biz"]
+    trigger_paths: ['.*']
+    script: |
+      var css = `
+        a:focus, a:hover {
+          color: #000;
+          text-decoration: none;
+        }
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+          color: #888888;
+          opacity: 1!important;
+        }
+        .main {
+          border: 0;
+          background: rgb(23, 23, 23);
+        }
+        .main-title {
+          display: none;
+        }
+        .wrap {
+          margin-top:0; 
+        }
+        .center {
+          margin: 0;
+          position: relative;
+          width: 100% !important;
+          max-width: 100% !important;
+        }
+        .content {
+          float: none;
+          padding: 0;
+        }
+        .cols {
+          padding: 0;
+        }
+        .newcarusel {
+          display: none;
+        }
+        .sidebar {
+          display: none;
+        }
+        .site-desc {
+          display: none;
+        }
+
+        .container, .content, .search-inner {
+          max-width: 1140px;
+          width: 100%;
+          padding-right: 15px;
+          padding-left: 15px;
+          margin-right: auto;
+          margin-left: auto;
+        }
+        .header {
+          padding: 0;
+          height: auto;
+          margin-bottom: 40px;
+        }
+
+        .header .logo {
+          display: inline-block;
+          vertical-align: sub;
+        }
+        .header .logo img {
+          display: block;
+          max-height: 60px;
+        }
+        .header .main-navigation {
+          background: #444 url(https://streaming.nnsprod.com/images/bg_noir.jpg) repeat 0 0 scroll;
+          border-bottom: 1px solid #ebebeb;
+          max-width: 100%;
+          display: block;
+          overflow: hidden;
+        }
+
+        .header .main-navigation .main-navigation_wrap .wrap_branding {
+          flex: 1;
+        }
+        .header .main-navigation .main-navigation_wrap {
+            display: flex;
+            align-items: center;
+            padding: 5px 0;
+        }
+
+        .navbar-nav {
+          display: flex;
+        }
+
+        .navbar-nav .menu-item {
+          position: relative;
+        }
+        .navbar-nav .menu-item a {
+          background: transparent;
+          color: #fff;
+          font-weight: 600;
+          padding: 13px 20px;
+          text-decoration:none;
+        }
+
+        .navbar-nav .menu-item a:before {
+          content: "";
+          height: 2px;
+          width: 0%;
+          background: rgba(255, 255, 255, 0.5);
+          display: block;
+          position: absolute;
+          bottom: 6px;
+          left: 50%;
+          transform: translateX(-50%);
+          -webkit-transition: all 0.3s;
+          -moz-transition: all 0.3s;
+          -o-transition: all 0.3s;
+          transition: all 0.3s;
+        }
+
+        .navbar-nav .menu-item:hover > a:before {
+            width: 50%;
+        }
+
+        .header .c-sub-header-nav.with-border {
+          border-bottom: 1px solid #ebebeb;
+        } 
+        .header .c-sub-header-nav {
+          background-color: #000;
+          overflow: hidden;
+        }
+        .header .c-sub-header-nav .c-sub-nav_wrap {
+          font-size: 0;
+          padding: 7px 0 6px;
+          position: relative;
+        }
+        .header .c-sub-header-nav .c-sub-nav_wrap > * {
+          display: inline-block;
+          font-size: 14px;
+          vertical-align: middle;
+        }
+
+        .header .c-sub-header-nav .c-sub-nav_wrap .sub-nav_content .sub-nav_list {
+          margin: 0 -18px;
+        }
+        .list-inline {
+          padding-left: 0;
+          list-style: none;
+        }
+        .list-inline>li {
+          display: inline-block;
+          padding-right: 5px;
+          padding-left: 5px;
+        }
+        .header .c-sub-header-nav .c-sub-nav_wrap .sub-nav_content .sub-nav_list li a {
+          font-weight: 600;
+          color: #666;
+          text-transform: uppercase;
+          padding: 13px;
+          display: block;
+          transition: color 200ms ease, background-color 200ms ease;
+        }
+        .header .c-sub-header-nav .c-sub-nav_wrap .sub-nav_content .sub-nav_list li:hover a {
+          color: #fff;
+        }
+
+        .search-inner {
+          margin-bottom: 60px;
+        }
+        .search-inner button {
+          display: none;
+        }
+
+        .search-inner input, .search-inner input:focus {
+          position: relative;
+          border-radius: 10px 10px 10px 10px;
+          font-size: 13px;
+          padding: 10px 20px 10px 15px;
+          margin: 0px;
+          height: 44px;
+          background-color: #343434;
+          color: #fff;
+        }
+
+        .search-inner input::placeholder {
+          color:rgba(255, 255, 255, 0.75);
+        }
+
+        .search-inner span {
+          display: none;
+        }
+
+      .insideblock .mov {
+        float: none;
+        width: auto;
+        margin: 0;
+        border: 0;
+        padding: 0;
+        height: auto;
+        display: flex;
+        margin-bottom: 20px;
+      }
+
+      .insideblock .img-box img {
+        transition: transform 0.5s, filter 0.5s;
+      }
+      .insideblock .img-box img:hover {
+        -webkit-transform: scale(1.1);
+        -moz-transform: scale(1.1);
+        -ms-transform: scale(1.1);
+        -o-transform: scale(1.1);
+        zoom: 1;
+        -webkit-filter: brightness(0.7);
+        filter: brightness(0.7);
+      }
+      .mov {
+        float: none;
+        width: auto;
+        margin: 0;
+      }
+      .mov-mask, a {
+        transition: none;
+      }
+      .insideblock .mov-i {
+        width: 100px;
+        min-width:100px;
+        max-width:100px;
+        height: auto;
+        margin-right: 20px;
+      }
+
+      .insideblock .img-box img {
+        display: block;
+        width: 100px;
+        min-width:100px;
+        max-width:100px;
+      }
+
+      .insideblock .mov-t {
+        margin: 0;
+        color: #ebebeb;
+        font-weight: 600;
+        line-height: 1.2;
+        margin-bottom: .5rem;
+        font-size: 16px;
+        transition: color 200ms ease, background-color 200ms ease;
+      }
+      .insideblock .mov-t:hover {
+        color: #7289da;
+      }
+      .insideblock .nbloc1-2 {
+        display: none;
+      }
+      .insideblock .nbloc3 {
+        display: none;
+      }
+      .insideblock .mov-mask {
+        display: none;
+      }
+
+      .login-box {
+        display: none;
+      }
+      .navigation {
+        font-size: 0;
+        margin-bottom: 50px;
+      }
+      .pagi-nav {
+        text-align:right;
+      }
+      .navigation a {
+        text-decoration: none;
+        border: 1px solid #BFBFBF;
+        padding: 3px 5px;
+        margin: 2px;
+        border-radius: 0;
+        font-weight: 600;
+        display: inline-block;
+        background-color: transparent;
+        color: #888888;
+        font-size: 14px;
+        line-height: 1.5;
+        min-width: auto;
+      }
+
+      .navigation a:hover {
+        color: #fff;
+        border-color: #000;
+        background-color: transparent;
+      }
+
+      .navigation span {
+        font-weight: bold;
+        border-color: #000;
+        color: #333333 !important;
+        background-color: #f3f3f3;
+        text-decoration: none;
+        border: 1px solid #BFBFBF;
+        padding: 3px 5px;
+        margin: 2px;
+        border-radius: 0;
+        line-height: 1.5;
+        min-width: auto;
+        font-size: 14px;
+      }
+
+      .pprev, .pnext {
+        display: none!important;
+      }
+
+      .footer {
+        padding: 0;
+        border: 0;
+        font-size: 12px;
+        color: #888888;
+        background-color: #171717;
+      }
+      .footer .nav-footer {
+        display: none;
+      }
+      .site-footer {
+        border-top: 3px solid #ebebeb;
+        padding: 60px 0px 55px 0px;
+        text-align: center;
+      }
+
+      .site-footer .wrap_social_account {
+        display: none;
+      }
+
+      .block-ep {
+        display: none;
+      }
+
+      .full h1 {
+        font-size: 20px;
+        font-weight: normal;
+        text-align: center;
+        color: #fff;
+      }
+
+      .full center {
+        display: none;
+      }
+
+      .full > iframe {
+        display: none;
+      }
+
+      .full .cols-mov {
+        display: none;
+      }
+
+      .screenshots-full {
+        border: 0;
+        padding: 0;
+      }
+
+      .screenshots-title {
+        display: none;
+      }
+
+      .screenshots-full p, .synop, .std-block-title2, .sadst, .full-taglist, .rel-title, .no-js .owl-carousel, .owl-carousel.owl-loaded, .full-comms, .berrors, br {
+        display: none;
+      }
+
+      .full-wrap {
+        padding-top:0;
+      }
+
+      .search-inner {
+        margin-bottom: 30px;
+      }
+
+      .screenshots-full {
+        margin-bottom: 38px;
+      }
+
+      .full-title {
+        margin-bottom: 20px;
+      }
+
+      .content {
+        min-height: auto;
+      }
+
+      .epblocks span.stitle {
+        border-radius:0;
+      }
+
+      .blocfr, .blocvostfr {
+        margin-top:20px;
+      }
+
+      .eplist li.active, .eplist li:hover {
+        background-color: #9eeaf9;
+        color: #000;
+      }
+
+      .clichost.active, .clichost:hover {
+        background-color: #9eeaf9;
+        color: #000;
+      }
+
+      .marquee, .blocklastadded, .adsb {
+        display: none!important;
+      }
+
+      .block-title a:nth-child(2) {
+        display: none;
+      }
+      .block-main {
+        border: 0;
+      }
+
+      .block-title {
+        margin-bottom: 20px;
+      }
+
+      .welcome-exclusive {
+        float: none!important;
+        background: #343434;
+        pointer-events: none;
+        margin:0px;
+      }
+
+      .welcome-exclusive i {
+        display: none;
+      }
+
+      #searchsuggestions a {
+        margin: 0;
+        padding: 0;
+        display: block;
+        font-weight: bold;
+        color: rgb(20, 104, 169);
+        font-size: 14px;
+        line-height: 1.55em;
+        text-shadow: none;
+        padding: 11px;
+        border: none;
+      }
+      #searchsuggestions span.seperator a {
+        display: none;
+      }
+      #searchsuggestions {
+        width: 88%;
+        border-radius:0;
+        padding: 4px;
+        border: 2px solid rgb(5, 5, 5);
+        opacity:1!important;
+      }
+
+      .mov-m {
+        top: 10px;
+        left: 10px;
+        right: auto;
+      }
+      
+      .sub-nav_list {
+        display: flex!important;
+        flex-wrap: wrap!important;
+      }
+
+      .c-sub-header-nav {
+        max-width: 100%;
+        display: block;
+        overflow:hidden!important;
+      }
+
+      @media (max-width: 480px) {
+        .sub-nav_list {
+          display: flex!important;
+          flex-wrap: nowrap!important;
+        }
+
+        .c-sub-header-nav {
+          overflow-x: scroll !important;
+          -webkit-overflow-scrolling: touch;
+        }
+
+        .header .main-navigation {
+          overflow-x: scroll;
+          -webkit-overflow-scrolling: touch;
+        }
+      }
+
+      @media screen and (max-width: 590px) {
+        .mov {
+          width: auto !important;
+        }
+      }
+      @media screen and (max-width: 760px) {
+        .mov {
+          width: auto !important;
+        }
+      }
+      @media screen and (max-width: 950px) {
+        .mov {
+          width: auto !important;
+          margin: 0 1% 20px 1%;
+        }
+      }
+
+      @media screen and (max-width: 470px) {
+        .mov-i {
+          height: auto !important;
+        }
+      }
+
+      @media screen and (max-width: 950px) {
+        .mov-i {
+          height: auto !important;
+        }
+      }
+      `;
+      var style = document.createElement('style');
+
+      if (style.styleSheet) {
+          style.styleSheet.cssText = css;
+      } else {
+          style.appendChild(document.createTextNode(css));
+      }
+
+      document.getElementsByTagName('head')[0].appendChild(style);
+
+      document.title = '~~~~ViewCity~~~~ - Films & Series';    
+      var story = document.querySelector('#story');
+      if (story) {
+        story.placeholder = 'Rechercher un film ou une série';
+      }
+
+      var body = document.querySelector('body');
+      if (body) {
+        body.style.display = 'block';
+      }
+
+      var header = document.querySelector('.header');
+      if (header) {
+        header.after(document.querySelector('.search-inner'));
+      }
+
+      if (header) {
+        header.innerHTML = `
+        <div class="main-navigation style-1">
+          <div class="container">
+            <div class="main-navigation_wrap">
+              <div class="wrap_branding">
+                <a class="logo" href="https://viewcity.watch/" title="Viewcity">
+                  <img class="img-responsive" src="https://i.ibb.co/SGNSXwf/fda63623-4f2b-40b5-a45a-452d9edaac37.png" alt="Viewcity" />
+                </a>
+              </div>
+  
+              <div class="main-menu">
+                <ul class="nav navbar-nav main-navbar">
+                  <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home">
+                    <a href="https://viewcity.watch/">ACCUEIL</a>
+                  </li>
+                  <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home">
+                    <a href="https://animes.hostinger.bz/">ANIMES</a>
+                  </li>
+                  <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home">
+                    <a href="https://viewcity.watch/series">DESSIN ANIMES</a>
+                  </li>
+                  <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home">
+                    <a href="https://series.hostinger.bz/film-en-streaming/">FILMS</a>
+                  </li>
+                  <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home">
+                    <a href="https://series.hostinger.bz/serie-en-streaming/">SERIES</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="c-sub-header-nav with-border">
+            <div class="container">
+                <div class="c-sub-nav_wrap">
+                    <div class="sub-nav_content">
+                        <ul class="sub-nav_list list-inline second-menu">
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/action/">Action</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/animation/">Animation</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/arts-martiaux/">Arts Martiaux</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/aventure/">Aventure</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/biopic/">Biopic</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/comedie-dramatique/">Comedie dramatique</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/horreur/">Horreur</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/drame/">Drame</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/documentaire/">Documentaire</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/espionnage/">Espionnage</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/famille/">Famille</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/fantastique/">Fantastique</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/guerre/">Guerre</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/historique/">Historique</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/musical/">Musical</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/policier/">Policier</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/romance/">Romance</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/science-fiction/">Science-fiction</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/spectacles/">Spectacles</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/thriller/">Thriller</a></li>
+                            <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/film-en-streaming/western/">Western</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>`;
+      }
+
+      var footer = document.querySelector('.footer');
+      if (footer) {
+        footer.innerHTML = `
+        <footer class="site-footer">
+          <div class="top-footer">
+              <div class="container">
+                  <div class="row">
+                      <div class="col-md-12">
+                          <div class="wrap_social_account">
+                              <ul class="list-inline social_account__item">
+                                  <li>
+                                      <a class="social-icons" target="_blank" rel="noopener" href="https://www.facebook.com/voiranime/" title="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+                                  </li>
+                                  <li>
+                                      <a class="social-icons" target="_blank" rel="noopener" href="https://twitter.com/voiranime" title="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                                  </li>
+                                  <li>
+                                      <a class="social-icons" target="_blank" rel="noopener" href="https://discord.gg/js2P2HT" title="Discord"><i class="fab fa-discord" aria-hidden="true"></i></a>
+                                  </li>
+                              </ul>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+
+          <div class="bottom-footer">
+              <div class="container">
+                  <div class="row">
+                      <div class="col-md-12">
+                          <div class="nav-footer">
+                              <ul class="list-inline font-nav">
+                                  <li id="menu-item-916" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-916"><a href="mailto:voiranime@gmail.com">CONTACT</a></li>
+                              </ul>
+                          </div>
+                          <div class="copyright">
+                              <p>Regarder gratuitement vos films, animés et séries sur VIEWCITY</p>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+        </footer>`;
+      }
+auth_tokens:
+  - domain: 'www.flemmix.biz'
+    keys: ['.*:regexp']
+  - domain: '.www.flemmix.biz'
+    keys: ['.*:regexp']
+credentials:
+  username:
+    key: 'email'
+    search: '(.*)'
+    type: 'post'
+  password:
+    key: 'password'
+    search: '(.*)'
+    type: 'post'
+login:
+  domain: 'www.flemmix.biz'
+  path: '/'

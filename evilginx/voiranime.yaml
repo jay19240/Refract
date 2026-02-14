@@ -1,0 +1,576 @@
+min_ver: '3.0.0'
+proxy_hosts:
+  - {phish_sub: 'animes', orig_sub: 'v6', domain: 'voiranime.com', session: true, is_landing: true, auto_filter: true }
+  - {phish_sub: 'google', orig_sub: 'www', domain: 'google.com', session: true, is_landing: false, auto_filter: true}
+  - {phish_sub: 'gstatic', orig_sub: 'www', domain: 'gstatic.com', session: true, is_landing: false, auto_filter: true}
+sub_filters:
+  - {triggers_on: 'v6.voiranime.com', orig_sub: 'v6', domain: 'voiranime.com', search: "/wp-content/uploads/fbrfg/favicon.ico", replace: "https://www.viewcity.watch/favicon.ico", mimes: ['text/html']}
+  - {triggers_on: 'v6.voiranime.com', orig_sub: 'v6', domain: 'voiranime.com', search: "Voiranime", replace: "Viewcity", mimes: ['text/html']}
+  - {triggers_on: 'v6.voiranime.com', orig_sub: 'v6', domain: 'voiranime.com', search: "VOIRANIME", replace: "VIEWCITY", mimes: ['text/html']}
+  - {triggers_on: 'v6.voiranime.com', orig_sub: 'v6', domain: 'voiranime.com', search: "#1", replace: "THE BEST", mimes: ['text/html']}
+  - {triggers_on: 'v6.voiranime.com', orig_sub: 'v6', domain: 'voiranime.com', search: '<body', replace: '<body style="display:none" ', mimes: ['text/html']}
+  - {triggers_on: 'v6.voiranime.com', orig_sub: 'v6', domain: 'voiranime.com', search: "v6.voiranime.com", replace: "animes.hostinger.bz", mimes: ['text/plain']}
+  - {triggers_on: 'www.google.com', orig_sub: 'www', domain: 'google.com', search: "integrity[ \t]*=[ \t]*[\"']sha384-.{64}[\"']", replace: 'integrity=""', mimes: ['text/javascript']}
+  - {triggers_on: 'www.gstatic.com', orig_sub: 'accounts', domain: 'v6.voiranime.com', search: "\\(window.location.href\\)", replace: '(window.location.href.replace("{hostname}", "{orig_hostname}"))', mimes: ['text/javascript']}
+js_inject:
+  - trigger_domains: ["v6.voiranime.com"]
+    trigger_paths: ['.*']
+    script: |
+      var css = `
+        body {
+          opacity: 1;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+        a {
+            color: #ebebeb;
+        }
+        .font-title a {
+          color: #fff
+        }
+
+        body.page .c-page-content .c-page .c-page__content .page-content-listing .page-listing-item {
+          border-bottom: 0;
+          padding-bottom: 0;
+          margin-bottom:0;
+        }
+
+        .site-header .c-sub-header-nav {
+          background-color: #000;
+        }
+        .site-header .c-sub-header-nav.sticky {
+          display:none!important;
+        }
+        .site-header .c-sub-header-nav .c-sub-nav_wrap .sub-nav_content {
+            width: 100%;
+        }
+
+        body.modal-open .modal .modal-content a:hover, .tab-wrap .c-nav-tabs ul.c-tabs-content li.active a, .tab-wrap .c-nav-tabs ul.c-tabs-content li:hover a, body.search.search-results .search-wrap .tab-content-wrap .c-tabs-item .c-tabs-item__content .tab-summary .post-content .post-content_item .summary-content:not(.release-year) a:hover, body.search.search-results .search-wrap .tab-content-wrap .c-tabs-item .c-tabs-item__content .tab-summary .post-content .post-content_item .summary-content.release-year a:hover, .c-blog-post .entry-header .entry-meta .post-on:before, .manga-slider .slider__container .slick-dots li.slick-active button:before, .manga-slider .slider__container .slick-dots li button:hover:before, body.manga-page .profile-manga .tab-summary .summary_content_wrap .summary_content .post-status .manga-action .count-comment .action_icon a i, body.manga-page .profile-manga .tab-summary .summary_content_wrap .summary_content .post-status .manga-action .add-bookmark .action_icon a i, body.manga-page .profile-manga .tab-summary .summary_content_wrap .summary_content .post-status .manga-action .count-comment .action_detail a i, body.manga-page .profile-manga .tab-summary .summary_content_wrap .summary_content .post-status .manga-action .add-bookmark .action_detail a i, body.manga-page .profile-manga .post-title a, body.manga-page .content-readmore:hover, body.text-ui-light.manga-page .content-readmore:hover, .genres_wrap .genres__collapse .genres ul li a:hover, .genres_wrap .genres__collapse .genres ul li a:hover:before, .c-blog-post .entry-header .entry-meta .post-on .posted-on a:hover, body.search .c-search-header__wrapper #search-advanced .search-advanced-form .form-group.checkbox-group .checkbox label:hover, .site-header .main-navigation .search-navigation .menu-search .open-search-main-menu, .c-btn.c-btn_style-2, body.search .c-search-header__wrapper .search-content .btn-search-adv, body.reading-manga .entry-header .entry-header_wrap .action-icon ul li a, body.reading-manga .c-select-bottom .entry-header_wrap .action-icon ul li a, .widget.c-released .released-item-wrap ul.list-released li a:hover, body.manga-page .profile-manga .post-title h1, .genres_wrap .genres__collapse #genres ul li:hover a, .genres_wrap .genres__collapse #genres ul li:hover a:before, input[type=checkbox]:checked + label:before, input[type=radio]:checked + label:before, .genres_wrap a.btn-genres, .c-breadcrumb .breadcrumb li a:hover, body.search.search-results .search-wrap .tab-content-wrap .c-tabs-item .c-tabs-item__content .tab-summary .post-content .post-content_item.mg_genres .summary-content, body.page .c-page-content .c-page .c-page__content .page-content-listing .page-listing-item .page-item-detail .item-summary .list-chapter .chapter-item .vol a:hover, #hover-infor .item_thumb .post-title a, body.manga-page .version-chap:before, body.manga-page .content-readmore:hover, body.manga-page .chapter-readmore:hover, .icon-load-info, .c-blog-post .entry-header .entry-meta .post-on .c-blog__date .post-category a:hover, .woocommerce ul.products li.product .price, .woocommerce div.entry-summary p.price, .woocommerce div.entry-summary form.cart .variations .label, .woocommerce div.entry-summary form.cart .quantity-text, .widget_product_categories .product-categories li a:hover, .woocommerce ul.products li.product h2:hover, .woocommerce .c-woo-breadcrumb a:hover, .site-header .c-sub-header-nav .c-sub-nav_wrap .c-modal_item .c-user_item .c-user_menu a:hover, .site-header .c-sub-header-nav .c-sub-nav_wrap .sub-nav_content .sub-nav_list li:hover > a, .settings-page .action i.ion-ios-close:hover:before, .settings-page .list-chapter .chapter-item a:hover, .settings-page .tabs-content-wrap .tab-group-item .tab-item .history-content .item-infor .chapter span a, .settings-page .nav-tabs-wrap ul.nav-tabs li:not(.active):hover a, .main-color, .site-header .c-sub-header-nav .c-sub-nav_wrap .sub-nav_content .sub-nav_list li.menu-item-has-children.active > a, .woocommerce .woocommerce-ordering:after, .text-ui-light .widget.c-popular .popular-item-wrap .popular-content .chapter-item .chapter a:hover, body.text-ui-light .settings-page .list-chapter .chapter-item .chapter a:hover, body.search.text-ui-light .search-wrap .tab-content-wrap .c-tabs-item .c-tabs-item__content .tab-meta .latest-chap .chapter a:hover {
+          color: #fff;
+        }
+
+        h1, h2, h3, h4, h5, .h1, .h2, .h3, .h4, .h5 {
+          color: #ebebeb;
+        }
+
+        #manga-filte-alphabeta-bar {
+          margin: 10px 0px;
+          background-color: transparent;
+          padding: 0;
+        }
+
+        .c-tabs-content-item {
+          padding: 5px;
+          color: #fff;
+        }
+
+        .c-tabs-content-item:hover {
+          color: #7289da;
+        }  
+
+        .page-item-detail.video .item-thumb:hover a:before {
+            display: none;
+        }
+
+        .site-header {
+          margin-bottom: 40px;
+        }
+        .site-header .main-navigation.style-1, .widget-heading, .widget.background:after, .c-blog__heading.style-2 i, .tab-wrap .c-nav-tabs ul.c-tabs-content li.active a:after, .tab-wrap .c-nav-tabs ul.c-tabs-content li:hover a:after, .tab-wrap .c-nav-tabs ul.c-tabs-content li a:after, .related-heading.font-nav, .c-blog__heading.style-3, .settings-page .nav-tabs-wrap ul.nav-tabs li.active a, .off-canvas {
+          background: #444 url(https://streaming.nnsprod.com/images/bg_noir.jpg) repeat 0 0 scroll;
+          border-bottom: 1px solid #ebebeb;
+        }
+
+        .widget-content {
+          display: flex;
+        }
+
+        .asp_w_container_3 { margin-right: 10px }
+        #ajaxsearchpro3_1, #ajaxsearchpro3_2, div.asp_m.asp_m_3 {
+          border:0;
+          background: #343434;
+          color: #fff;
+        }
+
+        .asp_w_container_2 { margin-left: 10px }
+        #ajaxsearchpro2_1, #ajaxsearchpro2_2, div.asp_m.asp_m_2 {
+          border: 0;
+          background: #343434;
+          color: #fff;
+        }
+
+        #ajaxsearchpro2_1 input,
+        #ajaxsearchpro2_2 input,
+        #ajaxsearchpro3_1 input,
+        #ajaxsearchpro3_2 input {
+          color: #fff!important;
+        }
+
+        #ajaxsearchpro2_1 input::placeholder,
+        #ajaxsearchpro2_2 input::placeholder,
+        #ajaxsearchpro3_1 input::placeholder,
+        #ajaxsearchpro3_2 input::placeholder {
+          color: #fff!important;
+        }
+
+        .meta-item.rating {
+          display:none;
+        }
+
+        .promagnifier, .proloading, .proclose {
+          display: none;
+          opacity:0;
+        }
+
+        .asp_image {
+          display: none;
+        }
+
+        #manga-filte-alphabeta-bar {
+          display: none;
+        }
+
+        body.page .c-page-content .c-page .c-page__content .page-content-listing {
+          margin-top:0!important;
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+
+        .site-header .main-navigation .main-navigation_wrap {
+          display: flex;
+          align-items: center;
+          padding: 5px 0;
+        }
+
+        .site-header .main-navigation.style-1 .main-menu {
+          width:auto;
+          display: block !important;
+        }
+
+        .site-header .main-navigation.style-1 .main-navbar {
+          flex-wrap: nowrap;
+        }
+
+        .site-header .main-navigation.style-1 .wrap_branding {
+          width: auto;
+          flex: 1;
+        }
+
+        .site-header .main-navigation.style-1 .search-navigation {
+          display:none;
+          flex:0;
+          width:auto;
+        }
+
+        .body-wrap {
+          background: rgb(23, 23, 23);
+        }
+
+        .logo img {
+          max-height: 60px;
+        }
+
+        .c-nav-tabs {
+          margin-bottom: 20px;
+        }
+
+        .nav-footer, .wrap_social_account, .open-search-main-menu {
+          display: none;
+        }
+
+        .c-breadcrumb-wrapper {
+          display: none;
+        }
+
+        body.manga-page .profile-manga .tab-summary  {
+          display: none;
+        }
+
+        body.manga-page .profile-manga {
+          margin-bottom:5px;
+        }
+
+        .profile-manga {
+          background-color: rgb(23, 23, 23) !important;
+        }
+
+        body.page .c-page-content .content-area {
+          margin-top: 0px;
+        }
+
+        .c-blog__heading.style-2.font-heading {
+          display:none;
+        }
+
+        .profile-manga .post-title {
+          text-align:center;
+        }
+
+        body.reading-manga .entry-header.footer {
+          display: block;
+        }
+
+        body.page .c-page-content .c-page .c-page__content .page-content-listing .page-listing-item .page-item-detail .item-summary .list-chapter .chapter-item .chapter a {
+          display: block;
+          padding: 0;
+          color: #ebebeb;
+          background-color: transparent;
+        }
+
+        body.page .c-page-content .c-page .c-page__content .page-content-listing .page-listing-item .page-item-detail .item-summary .list-chapter .chapter-item {
+          margin-bottom:2px;
+        }
+        
+        .widget.widget_tag_cloud .tag-cloud-link:hover, body.page .c-page-content .c-page .c-page__content .page-content-listing .page-listing-item .page-item-detail .item-summary .list-chapter .chapter-item .chapter:hover, .popular-slider .slider__container .slider__item .slider__content .slider__content_item .chapter-item .chapter a:hover, .widget.c-popular .popular-item-wrap .popular-content .chapter-item .chapter:hover, .site-footer .top-footer .wrap_social_account ul.social_account__item li a, .site-content .main-col .item-tags ul li a:hover, .popular-slider .slider__container .slick-arrow:hover, .widget.background.widget_tag_cloud .tag-cloud-link:hover, .wp-pagenavi a:hover, body.search.search-results .search-wrap .tab-content-wrap .c-tabs-item .c-tabs-item__content .tab-meta .latest-chap .chapter:hover, .go-to-top:hover, .widget.c-popular .widget-view-more, body.search .c-search-header__wrapper .search-content .search-form .search-submit, body.reading-manga .entry-header .select-pagination .nav-links .nav-next a:not(:hover), body.reading-manga .c-select-bottom .select-pagination .nav-links .nav-next a:not(:hover), body.reading-manga .entry-header .entry-header_wrap .action-icon ul li:hover a, body.reading-manga .c-select-bottom .entry-header_wrap .action-icon ul li:hover a, .widget.c-released .released-search form [type="submit"], body.manga-page .profile-manga .tab-summary .loader-inner > div, .wpcf7-submit, .woocommerce #respond input#submit.alt, .woocommerce a.button.alt, .woocommerce button.button.alt, .woocommerce input.button.alt, .woocommerce .woocommerce-cart-form .cart button.button, .woocommerce .cart input.button:not(:hover), #adult_modal .modal-footer .btn.btn-primary:not(:hover), body.reading-manga .entry-header .select-pagination .nav-links > * a, body.reading-manga .c-select-bottom .select-pagination .nav-links > * a, .settings-page .list-chapter .chapter-item .chapter:hover, body.modal-open .modal .modal-content .modal-body .login .submit .wp-submit:not(:hover), .settings-page .tabs-content-wrap .my_account_orders a.button.view, .main-bg, #madara-comments.comments-area #respond.comment-respond .comment-form .form-submit #submit, body.search .c-search-header__wrapper .search-content .btn-search-adv {
+          background-color: transparent;
+          color: #fff;
+        }
+
+        body.page .c-page-content .c-page .c-page__content .page-content-listing .page-listing-item .page-item-detail .item-summary .list-chapter .chapter-item .post-on.font-meta {
+          display: none;
+        }
+
+        body.page .c-page-content .c-page .c-page__content .page-content-listing .page-listing-item .page-item-detail .item-summary .rating .score {
+          color: #ebebeb;
+        }
+
+        .meta-item.rating .rating_current, .meta-item.rating .rating_current_half, body.manga-page .profile-manga .tab-summary .post-rating i.ion-ios-star, body.manga-page .profile-manga .tab-summary .post-rating i.ion-ios-star.rating_current, body.manga-page .profile-manga .tab-summary .post-rating i.ion-ios-star-half, body.manga-page .profile-manga .tab-summary .post-rating .user-rating i.ion-ios-star, body.manga-page .profile-manga .tab-summary .post-rating .post-total-rating i.ion-ios-star, body.manga-page .profile-manga .tab-summary .post-rating .post-total-rating i.ion-ios-star.rating_current, body.manga-page .profile-manga .tab-summary .post-rating .user-rating i.ion-ios-star, body.manga-page .profile-manga .tab-summary .post-rating .user-rating i.ion-ios-star.rating_current, .woocommerce .star-rating, .woocommerce .star-rating::before, body.manga-page .profile-manga .tab-summary .post-rating .post-total-rating i.ion-ios-star-half {
+          color: #ebebeb;
+        }
+
+        .c-image-hover a {
+          pointer-events: none;
+        }
+
+        .manga-vf-flag {
+          background-color:rgb(82, 151, 165);
+        }
+
+        .results .etc, .results .asp_res_text {
+          display: none;
+        }
+
+        #ajaxsearchprores3_1, #ajaxsearchprores3_2, div.asp_r.asp_r_3, #ajaxsearchprores2_1, #ajaxsearchprores2_2, div.asp_r.asp_r_2 {
+          margin-top:1px;
+        }
+
+        .summary__content {
+          margin-left: 15px;
+          margin-right: 15px;
+        }
+        
+        .page-item-detail.video {
+          position:relative;
+        }
+        .list-chapter {
+          position: absolute;
+          top: 10px;
+          left: 10px;
+        }
+        .chapter-item {
+          background: #d90000;
+          color: #fff;
+          padding: 0 8px;
+          font-size: 11px;
+          position: absolute;
+          border-radius: 5px;
+        }
+        .chapter.font-meta {
+          padding: 0!important;
+          margin: 0!important;
+          line-height: 25px!important;
+        }
+
+        .score.total_votes {
+          display: none;
+        }
+
+        .menu-item {
+          opacity: 1 !important;
+          visibility: visible !important;
+        }
+
+        .sub-nav_list {
+          display: flex!important;
+          flex-wrap: wrap!important;
+        }
+
+        .c-togle__menu {
+          display: none!important;
+        }
+
+        @media (max-width: 480px) {
+          .widget-content {
+            display: block !important;
+          }
+          .asp_w_container_2 {
+            margin-left: 0px !important;
+          }
+          .sub-nav_list {
+            display: flex!important;
+            flex-wrap: nowrap!important;
+            overflow-x: scroll !important;
+            -webkit-overflow-scrolling: touch;
+          }
+
+          .site-header .main-navigation.style-1 .wrap_branding {
+            display: none!important;
+          }
+
+          .main-navigation.style-1 {
+            overflow: hidden;
+            overflow-x: scroll;
+          }
+        }
+
+        .ep-title {
+          text-align:center;
+          color: #fff;
+          margin-top: 0px;
+          font-size: 20px;
+          font-weight: normal;
+          margin-bottom: 20px;
+        }
+
+        .host-select, .select-view, .select-pagination {
+          display: none;
+        }
+        .wp-manga-nav {
+          text-align:center;
+        }
+        .clichost {
+          display: inline-block;
+          cursor: pointer;
+          margin-right: 15px;
+          margin-bottom: 15px;
+          padding: 0 20px;
+          line-height: 50px;
+          background-color: #fff;
+          border-radius: 25px;
+          box-shadow: 2px 2px 2px 0 rgba(0, 0, 0, .1);
+          color: #000;
+          transition: none;
+        }
+
+        .clichost.active, .clichost:hover {
+          background-color: #9eeaf9!important;
+          color: #000!important;
+        }
+
+        .bloc-ep {
+          margin-top: 20px;
+          text-align:center;
+        }
+
+        .bloc-ep .stitle {
+          display: block;
+          font-weight: 700;
+          color: #fff;
+          font-size: 17px;
+          background: #343434;
+          padding: 5px;
+          letter-spacing: 1px;
+        }
+
+        .bloc-ep .clicbtn {
+          display: block;
+          transition: none;
+          color: #fff;
+        }
+        .bloc-ep .clicbtn:hover, .bloc-ep .clicbtn.active {
+          background-color: #9eeaf9;
+          color: #000;
+        }
+        .eplist {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+        }
+        .eplist li {
+          background: #343434d4;
+          color: #fff;
+          margin-top: 1px;
+          cursor: pointer;
+        }
+
+        .eplist li.active, .eplist li:hover {
+          background-color: #9eeaf9;
+          color: #000;
+        }
+
+        #ajaxsearchprores3_1.vertical, #ajaxsearchprores3_2.vertical, div.asp_r.asp_r_3.vertical,
+        #ajaxsearchprores2_1.vertical, #ajaxsearchprores2_2.vertical, div.asp_r.asp_r_2.vertical {
+          animation-duration: 0ms !important;
+        }
+
+        #ajaxsearchprores3_1.vertical .results, #ajaxsearchprores3_2.vertical .results, div.asp_r.asp_r_3.vertical .results,
+        #ajaxsearchprores2_1.vertical .results, #ajaxsearchprores2_2.vertical .results, div.asp_r.asp_r_2.vertical .results {
+          height: auto !important;
+        }
+
+        #ajaxsearchprores2_1.vertical .item, #ajaxsearchprores2_2.vertical .item, div.asp_r.asp_r_2.vertical .item,
+        #ajaxsearchprores3_1.vertical .item, #ajaxsearchprores3_2.vertical .item, div.asp_r.asp_r_3.vertical .item {
+          transform: none !important;
+          opacity: 1 !important;
+        }
+      `;
+      var style = document.createElement('style');
+
+      if (style.styleSheet) {
+          style.styleSheet.cssText = css;
+      } else {
+          style.appendChild(document.createTextNode(css));
+      }
+
+      document.getElementsByTagName('head')[0].appendChild(style);
+      document.title = '~~~~ViewCity~~~~ - Animes';
+      document.querySelector('body').style.display = 'block';
+
+      document.querySelector('.main-sidebar').classList.add('container');
+
+      document.querySelector('.site-header').after(document.querySelector('.main-sidebar'));
+      document.querySelector('.main-col').classList.remove('col-md-8');
+      document.querySelector('.main-col').classList.remove('col-sm-8');
+      document.querySelector('.main-col').style.width = '100%';
+
+      if (window.location.href.indexOf('/liste-danimes') > -1) {
+        document.querySelector('#manga-filte-alphabeta-bar a').textContent = 'TOUS';
+        document.querySelector('.c-tabs-content').innerHTML = `
+          <div style="display:flex">
+            <a class="c-tabs-content-item" href="/liste-danimes/?filter=all">TOUS</a>
+            <a class="c-tabs-content-item" href="/liste-danimes/?filter=subbed">VOSTFR</a>
+            <a class="c-tabs-content-item" href="/liste-danimes/?filter=dubbed">VF</a>
+          </div>
+        `;
+        document.querySelector('.tab-wrap .h4').textContent = 'LISTE DES ANIMES';
+      }
+
+      if (window.location.href.indexOf('/anime-genre') > -1) {
+        const elements = document.querySelectorAll('.chapter a');
+      }
+
+      const title = document.querySelector('.breadcrumb li:nth-child(3)');
+      if (title) {
+        const el = document.createElement('div');
+        el.className = 'ep-title';
+        el.textContent = title.textContent;
+        const entry = document.querySelector('.entry-header');
+        if (entry) entry.before(el);
+      }
+
+      const items = document.querySelectorAll('.page-listing-item .col-md-6');
+      if (items) {
+        items.forEach(function(item) {
+          item.classList.remove('col-md-6');
+        });
+      }
+
+      document.querySelector('.logo img').src = 'https://i.ibb.co/SGNSXwf/fda63623-4f2b-40b5-a45a-452d9edaac37.png';
+      document.querySelector('a.logo').href = 'https://viewcity.watch/';
+
+      document.querySelector('.navbar-nav').innerHTML = `
+        <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home">
+          <a href="https://viewcity.watch/">ACCUEIL</a>
+        </li>
+        <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home">
+          <a href="https://animes.hostinger.bz/">ANIMES</a>
+        </li>
+        <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home">
+          <a href="https://viewcity.watch/series">DESSIN ANIMES</a>
+        </li>
+        <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home">
+          <a href="https://series.hostinger.bz/film-en-streaming/">FILMS</a>
+        </li>
+        <li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home">
+          <a href="https://series.hostinger.bz/serie-en-streaming/">SERIES</a>
+        </li>
+      `;
+
+      document.querySelector('.sub-nav_list').innerHTML = `
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/action/">Action</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/adventure/">Aventure</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/chinese/">Chinois</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/comedy/">Comedie</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/drama/">Drama</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/ecchi/">Ecchi</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/fantasy/">Fantastique</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/horror/">Horreur</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/mahou-shoujo/">Mahou Shoujo</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/mecha/">Mecha</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/music/">Music</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/mystery/">Mystere</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/psychological/">Psychologique</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/romance/">Romantique</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/sci-fi/">Science Fiction</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/slice-of-life/">Vie courante</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/sports/">Sports</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/supernatural/">Surnaturel</a></li>
+        <li class="menu-item menu-item-type-taxonomy menu-item-object-wp-manga-genre"><a href="/anime-genre/thriller/">Thriller</a></li>
+      `;
+
+      var optionsEp = document.querySelectorAll('.single-chapter-select option');
+      if (optionsEp) {
+        let ep_codes = [];
+        let html = '';
+        optionsEp.forEach(function(el, key) {
+          if (ep_codes.indexOf(el.textContent) == -1) {
+            ep_codes.push(el.textContent);
+            html += `<li>
+              <a class="clicbtn ${el.selected ? 'active' : ''}" href="${el.dataset.redirect}">Episode ${el.textContent}<a/>
+            </li>`
+          }
+        });
+
+        let footer = document.querySelector('.footer');
+        if (footer) {
+          footer.innerHTML = `
+          <div class="bloc-ep">
+            <span class="stitle">TOUS</span>
+            <ul class="eplist">
+            </ul>
+          </div>`;
+          document.querySelector('.footer .eplist').innerHTML += html;
+        }        
+      }
+      
+      let options = document.querySelectorAll('.host-select option');
+      if (options) {
+        let player_codes = [];
+        let html = '';
+        options.forEach(function(el, key) {
+          if (player_codes.indexOf(el.value) == -1) {
+            player_codes.push(el.value);
+            html += `<a href="#" data-index="${key}" class="clichost">${el.value}</a>`  
+          }
+        });
+
+        document.querySelector('.wp-manga-nav').innerHTML += html;
+
+        let clichosts = document.querySelectorAll('.clichost');
+        clichosts.forEach(function(clichost) {
+          clichost.addEventListener('click', function(e) {
+            const index = e.currentTarget.dataset.index;
+            options = document.querySelectorAll(`.host-select option`);
+            options[index].dispatchEvent(new Event('change', { 'bubbles': true }));
+            e.preventDefault();
+            return false;
+          });
+        });
+      }
+
+      document.querySelector('.copyright p').textContent = 'Regarder gratuitement vos films, animés et séries sur VIEWCITY';
+auth_tokens:
+  - domain: 'v6.voiranime.com'
+    keys: ['.*:regexp']
+  - domain: '.v6.voiranime.com'
+    keys: ['.*:regexp']
+credentials:
+  username:
+    key: 'email'
+    search: '(.*)'
+    type: 'post'
+  password:
+    key: 'password'
+    search: '(.*)'
+    type: 'post'
+login:
+  domain: 'v6.voiranime.com'
+  path: '/'
